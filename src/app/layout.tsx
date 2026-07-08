@@ -4,6 +4,8 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
 import { QueryProvider } from "@/components/query-provider";
+import { IntroOverlay } from "@/components/newsroom/intro-overlay";
+import { CursorGlow } from "@/components/newsroom/cursor-glow";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -73,8 +75,10 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <QueryProvider>
+            <CursorGlow />
             {children}
             <Toaster />
+            <IntroOverlay />
           </QueryProvider>
         </ThemeProvider>
       </body>

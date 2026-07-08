@@ -33,7 +33,8 @@ export function AICTA({ onOpen }: { onOpen: () => void }) {
             Commission a draft, or condense a wall of text.
           </h2>
           <p className="mt-3 font-serif text-lg text-foreground/70 max-w-xl leading-relaxed">
-            The Gazette&apos;s AI newsroom writes a complete article from a single
+            The Tech Stories&apos; AI newsroom writes a complete article from a
+            single
             prompt — headline, deck, body and all — and shrinks any copy into a
             two-sentence brief. The desk does the typing; a human still does the
             deciding.

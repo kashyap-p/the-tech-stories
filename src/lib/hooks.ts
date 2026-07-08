@@ -28,7 +28,6 @@ export function useToday(intervalMs = 30_000): Date {
       }
     }, intervalMs);
     return () => window.clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [now, intervalMs]);
   return now;
 }

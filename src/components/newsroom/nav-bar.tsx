@@ -143,7 +143,7 @@ export function NavBar({
                         onQuery("");
                       }
                     }}
-                    placeholder="Search the gazette…"
+                    placeholder="Search The Tech Stories…"
                     className="w-40 sm:w-64 h-9 rounded-full bg-card border-foreground/20 focus-visible:ring-primary"
                   />
                   <Button

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { Mail, Send, CheckCircle2 } from "lucide-react";
+import { Mail, Send, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -11,17 +11,34 @@ import { fadeUp, viewportOnce } from "@/lib/motion";
 export function Newsletter() {
   const [email, setEmail] = React.useState("");
   const [done, setDone] = React.useState(false);
+  const [loading, setLoading] = React.useState(false);
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       toast.error("Please enter a valid email address.");
       return;
     }
-    setDone(true);
-    toast.success("You're on the list. The morning edition awaits.");
-    setEmail("");
-    setTimeout(() => setDone(false), 3500);
+    setLoading(true);
+    try {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data?.error || "Something went wrong.");
+      }
+      setDone(true);
+      toast.success("You're on the list. The morning edition awaits — daily at 9 AM.");
+      setEmail("");
+      setTimeout(() => setDone(false), 4000);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not subscribe.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -48,11 +65,12 @@ export function Newsletter() {
             </span>
           </div>
           <h2 className="font-display font-bold text-3xl sm:text-4xl mt-2 leading-tight">
-            Have the day&apos;s worth delivered.
+            Have the day&apos;s tech, delivered at dawn.
           </h2>
           <p className="mt-3 font-serif italic text-background/70 max-w-md">
-            One considered dispatch at dawn. No noise, no algorithm — just the
-            stories a small editorial team thought worth your morning.
+            One considered dispatch every morning at 9 AM — an AI-summarised
+            digest of the day&apos;s tech and our latest stories. No noise, no
+            algorithm.
           </p>
         </div>
         <form onSubmit={submit} className="flex flex-col sm:flex-row gap-3">
@@ -63,12 +81,18 @@ export function Newsletter() {
             placeholder="your@address.com"
             className="bg-background/10 border-background/25 text-background placeholder:text-background/40 h-12 rounded-none focus-visible:ring-primary"
             aria-label="Email address"
+            disabled={loading}
           />
           <Button
             type="submit"
+            disabled={loading}
             className="h-12 rounded-none bg-primary text-primary-foreground hover:bg-primary/90 font-sans uppercase tracking-wider shrink-0"
           >
-            {done ? (
+            {loading ? (
+              <>
+                <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Subscribing
+              </>
+            ) : done ? (
               <>
                 <CheckCircle2 className="h-4 w-4 mr-1.5" /> Subscribed
               </>

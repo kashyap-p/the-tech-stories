@@ -43,7 +43,8 @@ export function TrendingSidebar({ posts }: { posts: PostListItem[] }) {
           </span>
         </div>
         <p className="font-serif italic text-sm text-foreground/70 leading-relaxed">
-          The gazette favours the slow lead and the long view. Speed will come
+          The Tech Stories favours the slow lead and the long view. Speed will
+          come
           and go; the story is what remains.
         </p>
       </div>

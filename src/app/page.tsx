@@ -49,7 +49,7 @@ export default function Home() {
       : `Desk: ${category === "All" ? "All sections" : category}`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="relative z-10 min-h-screen flex flex-col">
       <Masthead />
       <Ticker />
       <NavBar

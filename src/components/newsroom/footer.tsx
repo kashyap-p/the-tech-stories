@@ -1,9 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Feather, Github, Twitter, Rss } from "lucide-react";
+import { Feather, Github, Rss } from "lucide-react";
 import { CATEGORIES } from "@/lib/types";
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/motion";
+import { XLogo } from "./x-logo";
 
 interface FooterProps {
   onCategory: (c: string) => void;
@@ -27,28 +28,24 @@ export function Footer({ onCategory, onOpenNewsroom }: FooterProps) {
             <div className="flex items-center gap-2 text-primary">
               <Feather className="h-5 w-5 rotate-12" />
               <span className="font-sans text-[0.65rem] uppercase tracking-[0.3em]">
-                The Amber Gazette
+                The Tech Stories
               </span>
             </div>
             <h3 className="font-display font-black text-3xl sm:text-4xl mt-2">
-              The Amber Gazette
+              The Tech Stories
             </h3>
             <p className="mt-3 font-serif italic text-background/65 max-w-sm leading-relaxed">
-              A daily journal of ideas, news, and the hours between. Printed on
-              the warmest pixels we could find, and edited by humans — aided, on
-              the duller days, by a machine.
+              A daily journal of technology, ideas, and the hours between.
+              Printed on the warmest pixels we could find, and edited by humans
+              — aided, on the duller days, by a machine.
             </p>
             <div className="flex items-center gap-2 mt-4">
-              <a
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onOpenNewsroom();
-                }}
+              <button
+                onClick={onOpenNewsroom}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-primary-foreground font-sans text-xs uppercase tracking-wider hover:bg-primary/90 transition-colors"
               >
                 <Rss className="h-3.5 w-3.5" /> Visit the AI Newsroom
-              </a>
+              </button>
             </div>
           </motion.div>
 
@@ -71,13 +68,13 @@ export function Footer({ onCategory, onOpenNewsroom }: FooterProps) {
             </ul>
           </motion.div>
 
-          {/* About */}
+          {/* About + socials */}
           <motion.div variants={fadeUp}>
             <h4 className="font-sans text-[0.62rem] uppercase tracking-[0.25em] text-primary mb-3">
               The Desk
             </h4>
             <ul className="space-y-1.5 font-serif text-sm text-background/75">
-              <li>About the Gazette</li>
+              <li>About The Tech Stories</li>
               <li>Our editorial standards</li>
               <li>The AI desk, explained</li>
               <li>Letters to the editor</li>
@@ -85,29 +82,30 @@ export function Footer({ onCategory, onOpenNewsroom }: FooterProps) {
             </ul>
             <div className="flex items-center gap-3 mt-4">
               <a
-                href="#"
-                onClick={(e) => e.preventDefault()}
+                href="https://x.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="grid place-items-center h-8 w-8 rounded-full border border-background/25 text-background/70 hover:text-primary hover:border-primary transition-colors"
-                aria-label="Twitter"
+                aria-label="Follow The Tech Stories on X"
               >
-                <Twitter className="h-4 w-4" />
+                <XLogo className="h-3.5 w-3.5" />
               </a>
               <a
-                href="#"
-                onClick={(e) => e.preventDefault()}
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="grid place-items-center h-8 w-8 rounded-full border border-background/25 text-background/70 hover:text-primary hover:border-primary transition-colors"
                 aria-label="GitHub"
               >
                 <Github className="h-4 w-4" />
               </a>
-              <a
-                href="#"
-                onClick={(e) => e.preventDefault()}
+              <button
+                onClick={onOpenNewsroom}
                 className="grid place-items-center h-8 w-8 rounded-full border border-background/25 text-background/70 hover:text-primary hover:border-primary transition-colors"
-                aria-label="RSS"
+                aria-label="AI Newsroom feed"
               >
                 <Rss className="h-4 w-4" />
-              </a>
+              </button>
             </div>
           </motion.div>
         </div>
@@ -117,7 +115,7 @@ export function Footer({ onCategory, onOpenNewsroom }: FooterProps) {
         <div className="border-t border-background/10 mt-[2px]" />
 
         <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 font-sans text-[0.68rem] uppercase tracking-[0.15em] text-background/50">
-          <span>© {year} The Amber Gazette. All rights reserved.</span>
+          <span>© {year} The Tech Stories. All rights reserved.</span>
           <span className="italic font-serif normal-case tracking-normal text-background/40">
             Set in Playfair &amp; Newsreader. Lit by amber.
           </span>
