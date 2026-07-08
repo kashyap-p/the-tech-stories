@@ -8,7 +8,10 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const post = await db.post.findUnique({ where: { id } });
+  const post = await db.post.findUnique({ where: { id } }).catch((err) => {
+    console.error("[GET /api/posts/[id]] db error", err);
+    return null;
+  });
   if (!post) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }

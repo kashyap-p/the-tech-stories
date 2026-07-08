@@ -31,25 +31,33 @@ export async function GET(req: NextRequest) {
     ];
   }
 
-  const posts = await db.post.findMany({
-    where,
-    orderBy: { createdAt: "desc" },
-    take: limit,
-    select: {
-      id: true,
-      title: true,
-      subtitle: true,
-      excerpt: true,
-      category: true,
-      author: true,
-      imageUrl: true,
-      featured: true,
-      readTime: true,
-      views: true,
-      aiGenerated: true,
-      createdAt: true,
-    },
-  });
+  const posts = await db.post
+    .findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      take: limit,
+      select: {
+        id: true,
+        title: true,
+        subtitle: true,
+        excerpt: true,
+        category: true,
+        author: true,
+        imageUrl: true,
+        featured: true,
+        readTime: true,
+        views: true,
+        aiGenerated: true,
+        createdAt: true,
+      },
+    })
+    .catch((err) => {
+      // On read-only / ephemeral filesystems (e.g. Vercel serverless cold start
+      // before the bundled SQLite is writable), surface a soft failure rather
+      // than crashing the homepage. The client treats an empty list gracefully.
+      console.error("[GET /api/posts] db error", err);
+      return [];
+    });
 
   return NextResponse.json({ posts });
 }

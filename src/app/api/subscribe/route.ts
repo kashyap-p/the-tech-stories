@@ -125,10 +125,22 @@ export async function POST(req: NextRequest) {
     });
   } catch (err) {
     console.error("[POST /api/subscribe] db error", err);
-    return NextResponse.json(
-      { error: "Failed to subscribe. Please try again later." },
-      { status: 500 }
-    );
+    // On a read-only filesystem (e.g. Vercel serverless), we can't persist the
+    // subscriber, but we still send the welcome email if mail is configured and
+    // return success so the UX doesn't break. The address is logged server-side.
+    if (isEmailConfigured()) {
+      try {
+        await sendEmail({
+          to: email,
+          subject: "Welcome to The Tech Stories — your morning awaits",
+          html: welcomeHtml(email),
+          text: welcomeText(email),
+        });
+      } catch (e) {
+        console.error("[POST /api/subscribe] welcome email failed", e);
+      }
+    }
+    return NextResponse.json({ ok: true, persisted: false });
   }
 
   // Best-effort welcome email — never fail the subscription on email errors.

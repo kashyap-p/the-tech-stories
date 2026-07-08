@@ -17,6 +17,7 @@ export async function POST(
     });
     return NextResponse.json({ views: updated.views });
   } catch {
+    // Read-only filesystem (Vercel) — silently return 0 so the UI doesn't break.
     return NextResponse.json({ views: 0 });
   }
 }
