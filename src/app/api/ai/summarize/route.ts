@@ -26,9 +26,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ summary });
   } catch (err) {
     console.error("[POST /api/ai/summarize] error", err);
-    return NextResponse.json(
-      { error: "The sub-editor could not summarise the text." },
-      { status: 500 }
-    );
+    const msg = err instanceof Error ? err.message : String(err);
+    const hint =
+      msg.includes("Configuration file not found") || msg.includes(".z-ai-config")
+        ? "AI credentials are not configured on this host. Set ZAI_API_KEY and ZAI_BASE_URL environment variables to enable summarisation."
+        : "The sub-editor could not summarise the text.";
+    return NextResponse.json({ error: hint }, { status: 500 });
   }
 }

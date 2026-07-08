@@ -3,12 +3,26 @@ import ZAI from "z-ai-web-dev-sdk";
 /**
  * Centralised, reusable ZAI instance for the AI newsroom.
  * z-ai-web-dev-sdk MUST stay on the server side.
+ *
+ * In the local sandbox, `ZAI.create()` reads credentials from the bundled
+ * `.z-ai-config` file. On Vercel (or any external host) that file isn't
+ * present, so we construct the client directly from `ZAI_API_KEY` /
+ * `ZAI_BASE_URL` env vars when they are set. Set both on Vercel to enable the
+ * AI newsroom there.
  */
-let _zai: Awaited<ReturnType<typeof ZAI.create>> | null = null;
+let _zai: ZAI | null = null;
 
 export async function getZAI() {
   if (!_zai) {
-    _zai = await ZAI.create();
+    const envKey = process.env.ZAI_API_KEY;
+    const envBase = process.env.ZAI_BASE_URL;
+    if (envKey && envBase) {
+      // Direct construction bypasses the config-file lookup.
+      _zai = new ZAI({ apiKey: envKey, baseUrl: envBase });
+    } else {
+      // Sandbox path: reads /etc/.z-ai-config (or project/.z-ai-config).
+      _zai = await ZAI.create();
+    }
   }
   return _zai;
 }

@@ -22,9 +22,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ article });
   } catch (err) {
     console.error("[POST /api/ai/generate] error", err);
-    return NextResponse.json(
-      { error: "The newsroom AI could not complete the draft. Please try again." },
-      { status: 500 }
-    );
+    const msg = err instanceof Error ? err.message : String(err);
+    const hint =
+      msg.includes("Configuration file not found") || msg.includes(".z-ai-config")
+        ? "AI credentials are not configured on this host. Set ZAI_API_KEY and ZAI_BASE_URL environment variables to enable the AI newsroom."
+        : "The newsroom AI could not complete the draft. Please try again.";
+    return NextResponse.json({ error: hint }, { status: 500 });
   }
 }
