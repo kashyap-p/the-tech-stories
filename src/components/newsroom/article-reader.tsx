@@ -138,7 +138,7 @@ export function ArticleReader() {
             {/* Sticky top bar */}
             <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-8 py-3 bg-background/90 backdrop-blur border-b border-foreground/15">
               <div className="font-sans text-[0.62rem] uppercase tracking-[0.25em] text-primary">
-                The Amber Gazette
+                The Tech Stories
               </div>
               <div className="flex items-center gap-1">
                 {post && (

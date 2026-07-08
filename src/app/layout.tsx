@@ -32,11 +32,11 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "The Amber Gazette — AI-Powered Newsroom",
+  title: "The Tech Stories — AI-Powered Newsroom",
   description:
-    "A newspaper-style blog with a warm amber palette, fluid Framer Motion animations, and an AI newsroom for automatic article generation and summarization.",
+    "A newspaper-style tech blog with a warm amber palette, cinematic Framer Motion animations, and an AI newsroom for automatic article generation and summarization.",
   keywords: [
-    "blog",
+    "tech blog",
     "newspaper",
     "AI writing",
     "summarization",
@@ -44,14 +44,14 @@ export const metadata: Metadata = {
     "Next.js",
     "amber",
   ],
-  authors: [{ name: "The Amber Gazette" }],
+  authors: [{ name: "The Tech Stories" }],
   icons: {
     icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
   },
   openGraph: {
-    title: "The Amber Gazette",
-    description: "AI-powered newspaper-style blog with warm amber design.",
-    siteName: "The Amber Gazette",
+    title: "The Tech Stories",
+    description: "AI-powered newspaper-style tech blog with warm amber design.",
+    siteName: "The Tech Stories",
     type: "website",
   },
 };

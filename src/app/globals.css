@@ -55,6 +55,9 @@
   --color-amber-700: oklch(0.555 0.135 55);
   --color-amber-800: oklch(0.45 0.1 50);
   --color-amber-900: oklch(0.36 0.07 48);
+
+  /* Extra small breakpoint for fine-tuned mobile layout */
+  --breakpoint-xs: 30rem;
 }
 
 :root {

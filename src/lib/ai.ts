@@ -46,7 +46,7 @@ export async function generateArticle(
   const category = opts?.category ?? "General";
 
   const system = [
-    "You are the lead editor of 'The Amber Gazette', a prestigious newspaper.",
+    "You are the lead editor of 'The Tech Stories', a prestigious tech newspaper.",
     "You write in a polished journalistic register: clear, vivid, and intellectually honest.",
     `Tone: ${tone}.`,
     "Always respond with a SINGLE valid JSON object and nothing else — no markdown fences, no commentary.",
@@ -92,7 +92,7 @@ Return JSON with EXACTLY these keys:
       title: topic.slice(0, 90),
       subtitle: "AI-generated editorial.",
       category,
-      author: "Amber Gazette AI Desk",
+      author: "Tech Stories AI Desk",
       readTime: 5,
       excerpt: "An AI-drafted article. Please review before publishing.",
       content: raw || "*(The model returned an empty response. Please try again.)*",
@@ -105,7 +105,7 @@ Return JSON with EXACTLY these keys:
     category: CATEGORIES.includes(parsed.category as (typeof CATEGORIES)[number])
       ? (parsed.category as string)
       : category,
-    author: (parsed.author ?? "Amber Gazette AI Desk").slice(0, 80),
+    author: (parsed.author ?? "Tech Stories AI Desk").slice(0, 80),
     readTime: Number.isFinite(parsed.readTime)
       ? Math.min(9, Math.max(2, Math.round(parsed.readTime as number)))
       : 5,
@@ -120,7 +120,7 @@ Return JSON with EXACTLY these keys:
 export async function summarizeContent(content: string): Promise<string> {
   const zai = await getZAI();
   const system = [
-    "You are a senior sub-editor at The Amber Gazette.",
+    "You are a senior sub-editor at The Tech Stories.",
     "Summarise the provided article into 2-3 crisp sentences (max ~60 words).",
     "Capture the thesis and the most consequential detail. No fluff, no first person.",
   ].join(" ");

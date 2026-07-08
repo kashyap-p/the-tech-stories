@@ -1,7 +1,37 @@
 "use client";
 
+import * as React from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { PostListItem, PostFull, GeneratedArticle } from "@/lib/types";
+
+/**
+ * Returns a `Date` that stays in sync with the real clock and re-renders the
+ * component when the calendar day (or minute) changes. Use this anywhere the
+ * masthead / edition date is shown so it auto-updates at midnight instead of
+ * freezing at the value from the initial render.
+ */
+export function useToday(intervalMs = 30_000): Date {
+  const [now, setNow] = React.useState<Date>(() => new Date());
+  React.useEffect(() => {
+    const id = window.setInterval(() => {
+      const next = new Date();
+      // Only update state when the displayed minute would actually change,
+      // to avoid needless re-renders.
+      if (
+        next.getFullYear() !== now.getFullYear() ||
+        next.getMonth() !== now.getMonth() ||
+        next.getDate() !== now.getDate() ||
+        next.getHours() !== now.getHours() ||
+        next.getMinutes() !== now.getMinutes()
+      ) {
+        setNow(next);
+      }
+    }, intervalMs);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [now, intervalMs]);
+  return now;
+}
 
 async function jfetch<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
