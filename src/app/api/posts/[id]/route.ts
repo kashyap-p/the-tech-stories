@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { fallbackPost } from "@/lib/seed-data";
 
 export const dynamic = "force-dynamic";
 
@@ -12,8 +13,13 @@ export async function GET(
     console.error("[GET /api/posts/[id]] db error", err);
     return null;
   });
-  if (!post) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (post) {
+    return NextResponse.json({ post });
   }
-  return NextResponse.json({ post });
+  // Fallback to bundled static seed (read-only filesystems like Vercel).
+  const seedPost = fallbackPost(id);
+  if (seedPost) {
+    return NextResponse.json({ post: seedPost });
+  }
+  return NextResponse.json({ error: "Not found" }, { status: 404 });
 }
